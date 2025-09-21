@@ -51,8 +51,14 @@ lerna-debug.log*
 .temp
 .tmp
 
+# Database
+# Track SQL exports but ignore SQLite files and volumes
+*.sqlite
+*.sqlite-journal
+# Don't ignore SQL dump files in database/ directory
+!database/*.sql
+
 # Runtime data
-pids
 *.pid
 *.seed
 *.pid.lock
@@ -60,6 +66,3 @@ pids
 # Diagnostic reports (https://nodejs.org/api/report.html)
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 node_modules
-
-*.sqlite
-*.sqlite-journal

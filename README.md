@@ -33,6 +33,39 @@ docker-compose down
 docker-compose -f docker-compose.multi.yml down
 ```
 
+## Usage
+
+1. Click add new user. Create name and email
+2. Click login and login using email created
+3. Go to chat and create new chat
+4. Join new chat
+5. Create more users and login in private tab
+6. Join same channel and start chatting
+
+Optionally can use ready data by loading db data copy:
+
+for data only
+```bash
+docker exec -i chat-db-1 psql -U postgres -d mydb < database/data-only.sql
+```
+
+or schema + data
+
+```bash
+# Stop the application
+docker-compose down
+
+# Remove the database volume
+docker volume rm chat_db-data
+
+# Start only the database
+docker-compose up db -d
+
+# Wait for database to be ready, then restore
+docker exec -i chat-db-1 psql -U postgres -d mydb < database/schema-and-data.sql
+```
+ more info in **database/README**
+
 
 
 ## System Architecture
