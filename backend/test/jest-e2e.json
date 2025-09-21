@@ -1,0 +1,16 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": ".",
+  "testEnvironment": "node",
+  "testRegex": ".e2e-spec.ts$",
+  "transform": {
+    "^.+\\.(t|j)s$": ["ts-jest", {
+      "transpileOnly": true,
+      "isolatedModules": true,
+      "useESM": false
+    }]
+  },
+  "forceExit": true,
+  "detectOpenHandles": false,
+  "setupFiles": ["<rootDir>/setup-test-env.ts"]
+}

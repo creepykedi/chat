@@ -1,0 +1,52 @@
+services:
+  # Test Database - separate from main database
+  test-db:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: test_db
+    ports:
+      - "5435:5432"  # Different port to avoid conflicts
+    volumes:
+      - test-db-data:/var/lib/postgresql/data
+    # Use tmpfs for faster, temporary storage during tests
+    tmpfs:
+      - /var/lib/postgresql/data
+
+  # Test Redis instance 
+  test-redis:
+    image: redis:7
+    restart: always
+    ports:
+      - "6380:6379"  # Different port to avoid conflicts
+    # Use tmpfs for temporary storage
+    tmpfs:
+      - /data
+
+  # Test Backend Instance for E2E tests
+  test-backend:
+    build: ./backend
+    command: npm run start:dev
+    environment:
+      DB_HOST: test-db
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASS: postgres
+      DB_NAME: test_db
+      REDIS_HOST: test-redis
+      REDIS_PORT: 6379
+      PORT: 3000
+      INSTANCE_ID: test-backend
+      NODE_ENV: test
+    depends_on:
+      - test-db
+      - test-redis
+    ports:
+      - "3001:3000"  # Different port to avoid conflicts
+
+volumes:
+  test-db-data:
+    # Use local volume for test database
+    driver: local
